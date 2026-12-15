@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-per
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.permarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-per")
+  (:iri-base "https://itonami.cloud/ns/per-market-entry-compliance#")
+
+  (class :per-market-entry-compliance/SupplierEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:per-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :per-market-entry-compliance/entityId)
+    (:required [:per-market-entry-compliance/entityId :per-market-entry-compliance/rucNumber :per-market-entry-compliance/legalName :per-market-entry-compliance/iso3166Code :per-market-entry-compliance/registrationDate :per-market-entry-compliance/rucVerified :per-market-entry-compliance/msmeClassification :per-market-entry-compliance/cultureEntryId])
+    (:invariant "A supplier cannot advance to a subsequent market-entry phase unless all required statute compliance records for the current phase are in com")
+    (:meaning "Governs the lifecycle of supplier registration and market-entry phase progression under the market-entry-compliance governor contract."))
+
+  (class :per-market-entry-compliance/StatuteComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:per-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :per-market-entry-compliance/complianceId)
+    (:required [:per-market-entry-compliance/complianceId :per-market-entry-compliance/statuteCode :per-market-entry-compliance/complianceStatus :per-market-entry-compliance/verificationDate :per-market-entry-compliance/sourceUrl :per-market-entry-compliance/retrievedAt :per-market-entry-compliance/auditLedgerEntry :per-market-entry-compliance/entityId :per-market-entry-compliance/phaseId])
+    (:invariant "Every culture catalog entry must cite a source URL that was actually fetched and read on retrievedAt; entries without a spec-basis must neve")
+    (:meaning "Enforces the provenance discipline for regional-culture catalog entries, mirroring the statute catalog's source-citation requirements."))
+
+  (class :per-market-entry-compliance/RegionalCultureEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:per-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :per-market-entry-compliance/cultureEntryId)
+    (:required [:per-market-entry-compliance/cultureEntryId :per-market-entry-compliance/category :per-market-entry-compliance/nameEs :per-market-entry-compliance/nameEn :per-market-entry-compliance/regionCode :per-market-entry-compliance/sourceUrl :per-market-entry-compliance/retrievedAt])
+    (:invariant "Every procurement registry record must carry a transparency level and a publication date; records with crossBorderFlag true require addition")
+    (:meaning "Maintains the immutable audit ledger for public procurement records, ensuring cross-border friction reduction and public-spend transparency."))
+
+  (class :per-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:per-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :per-market-entry-compliance/phaseId)
+    (:required [:per-market-entry-compliance/phaseId :per-market-entry-compliance/phaseName :per-market-entry-compliance/phaseOrder :per-market-entry-compliance/governorStatus :per-market-entry-compliance/startedAt :per-market-entry-compliance/completedAt :per-market-entry-compliance/isBlocking :per-market-entry-compliance/entityId])
+    (:invariant "A supplier entity with rucVerified equal to false must be excluded from procurement registry participation until verification is completed.")
+    (:meaning "Guarantees that supplier entities with unverified RUC numbers are flagged as tax-risk and cannot participate in procurement tenders."))
+
+  (class :per-market-entry-compliance/ProcurementRegistryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:per-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :per-market-entry-compliance/registryId)
+    (:required [:per-market-entry-compliance/registryId :per-market-entry-compliance/tenderId :per-market-entry-compliance/procurementEntity :per-market-entry-compliance/estimatedValue :per-market-entry-compliance/publicationDate :per-market-entry-compliance/crossBorderFlag :per-market-entry-compliance/transparencyLevel :per-market-entry-compliance/entityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record in the public procurement registry tracking supplier participation in government tenders and contracts."))
+
+  (relation :per-market-entry-compliance/supplierComplianceRecords
+    (:from :per-market-entry-compliance/SupplierEntity)
+    (:to :per-market-entry-compliance/StatuteComplianceRecord)
+    (:foreign-key :per-market-entry-compliance/entityId))
+
+  (relation :per-market-entry-compliance/supplierMarketEntryPhases
+    (:from :per-market-entry-compliance/SupplierEntity)
+    (:to :per-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :per-market-entry-compliance/entityId))
+
+  (relation :per-market-entry-compliance/supplierProcurementParticipation
+    (:from :per-market-entry-compliance/SupplierEntity)
+    (:to :per-market-entry-compliance/ProcurementRegistryRecord)
+    (:foreign-key :per-market-entry-compliance/entityId))
+
+  (relation :per-market-entry-compliance/phaseComplianceGate
+    (:from :per-market-entry-compliance/MarketEntryPhase)
+    (:to :per-market-entry-compliance/StatuteComplianceRecord)
+    (:foreign-key :per-market-entry-compliance/phaseId))
+
+  (relation :per-market-entry-compliance/cultureEntrySupplierRelevance
+    (:from :per-market-entry-compliance/RegionalCultureEntry)
+    (:to :per-market-entry-compliance/SupplierEntity)
+    (:foreign-key :per-market-entry-compliance/cultureEntryId))
+
+  (action :per-market-entry-compliance/verify-ruc-number
+    (:target :per-market-entry-compliance/SupplierEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verify the supplier's RUC number against SUNAT records and update the rucVerified flag."))
+
+  (action :per-market-entry-compliance/advance-market-entry-phase
+    (:target :per-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advance a supplier's market-entry lifecycle to the next phase, subject to governor approval and compliance gates."))
+
+  (action :per-market-entry-compliance/record-statute-compliance
+    (:target :per-market-entry-compliance/StatuteComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a statute compliance record with provenance URL and retrieval timestamp."))
+
+  (action :per-market-entry-compliance/register-culture-catalog-entry
+    (:target :per-market-entry-compliance/RegionalCultureEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new entry to the regional-culture catalog with mandatory source citation and spec-basis confirmation."))
+
+  (action :per-market-entry-compliance/publish-procurement-registry
+    (:target :per-market-entry-compliance/ProcurementRegistryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publish a new procurement registry record for a government tender with transparency classification."))
+
+)
