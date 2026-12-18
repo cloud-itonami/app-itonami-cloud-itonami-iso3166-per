@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplierEntity } from './SupplierEntity.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
+import type { Iso3166PerSchemeEntry } from './Iso3166PerSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,48 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteComplianceRecord {
+export namespace Iso3166PerReceipt {
   export type PropertyKeys =
-    | 'auditLedgerEntry'
-    | 'complianceId'
-    | 'complianceStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'phaseId'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'statuteCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationDate';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly complianceRecords: $SingleLinkAccessor<SupplierEntity>;
-    readonly requiredComplianceRecords: $SingleLinkAccessor<MarketEntryPhase>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166PerSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerEntry'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditLedgerEntry: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceId'
-     */
-    readonly complianceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceStatus'
-     */
-    readonly complianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,12 +58,6 @@ export namespace StatuteComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -91,27 +70,39 @@ export namespace StatuteComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteCode'
+     *   display name: 'RootCid'
      */
-    readonly statuteCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,41 +118,41 @@ export namespace StatuteComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationDate'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationDate: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteComplianceRecord, StatuteComplianceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166PerReceipt, Iso3166PerReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteComplianceRecord.Props = keyof StatuteComplianceRecord.Props,
-  > = $Osdk.Instance<StatuteComplianceRecord, OPTIONS, K>;
+    K extends keyof Iso3166PerReceipt.Props = keyof Iso3166PerReceipt.Props,
+  > = $Osdk.Instance<Iso3166PerReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteComplianceRecord.Props = keyof StatuteComplianceRecord.Props,
+    K extends keyof Iso3166PerReceipt.Props = keyof Iso3166PerReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteComplianceRecord extends $ObjectTypeDefinition {
+export interface Iso3166PerReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteComplianceRecord';
-  primaryKeyApiName: 'complianceId';
+  apiName: 'Iso3166PerReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteComplianceRecord.ObjectSet;
-    props: StatuteComplianceRecord.Props;
-    linksType: StatuteComplianceRecord.Links;
-    strictProps: StatuteComplianceRecord.StrictProps;
-    requiredProps: 'complianceId';
-    apiName: 'StatuteComplianceRecord';
-    description: 'A compliance record linking a supplier to a specific statute or regulation, tracking verification status and audit trail.';
-    displayName: 'Statute Compliance Record';
+    objectSet: Iso3166PerReceipt.ObjectSet;
+    props: Iso3166PerReceipt.Props;
+    linksType: Iso3166PerReceipt.Links;
+    strictProps: Iso3166PerReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166PerReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-PER.';
+    displayName: 'ISO3166-PER Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -169,37 +160,24 @@ export interface StatuteComplianceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      complianceRecords: $ObjectMetadata.Link<SupplierEntity, false>;
-      requiredComplianceRecords: $ObjectMetadata.Link<MarketEntryPhase, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166PerSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'complianceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerEntry'
+       *   display name: 'CanonicalTargetId'
        */
-      auditLedgerEntry: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceId'
-       */
-      complianceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceStatus'
-       */
-      complianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,12 +193,6 @@ export interface StatuteComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -233,27 +205,39 @@ export interface StatuteComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteCode'
+       *   display name: 'RootCid'
        */
-      statuteCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -269,25 +253,25 @@ export interface StatuteComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationDate'
+       *   display name: 'VerifiedAt'
        */
-      verificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteComplianceRecord';
+    rid: 'ri.Iso3166PerReceipt';
     status: 'ACTIVE';
-    titleProperty: 'complianceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteComplianceRecord = {
+export const Iso3166PerReceipt = {
   type: 'object',
-  apiName: 'StatuteComplianceRecord',
+  apiName: 'Iso3166PerReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'complianceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteComplianceRecord',
+    rid: 'ri.Iso3166PerReceipt',
   },
-} satisfies StatuteComplianceRecord & { internalDoNotUseMetadata: { rid: string } } as StatuteComplianceRecord;
+} satisfies Iso3166PerReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166PerReceipt;
