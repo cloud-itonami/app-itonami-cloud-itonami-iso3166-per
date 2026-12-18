@@ -1,5 +1,3 @@
-export { advanceMarketEntryPhase } from './actions/advanceMarketEntryPhase.js';
-export { publishProcurementRegistry } from './actions/publishProcurementRegistry.js';
-export { recordStatuteCompliance } from './actions/recordStatuteCompliance.js';
-export { registerCultureCatalogEntry } from './actions/registerCultureCatalogEntry.js';
-export { verifyRucNumber } from './actions/verifyRucNumber.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
